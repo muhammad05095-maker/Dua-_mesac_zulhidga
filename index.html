@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивный исламский портал месяца Зуль-хиджа</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #111c30 50%, #220b2e 100%);
+            --glass-bg: rgba(22, 32, 54, 0.8);
+            --gold-primary: #fbbf24;
+            --gold-hover: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(251, 191, 36, 0.15);
+            --success-color: #10b981;
+            --card-bg: rgba(15, 23, 42, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        h1 span { color: var(--gold-primary); }
+
+        .countdown-panel {
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px dashed var(--gold-primary);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fde68a;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--gold-primary);
+            color: #0f172a;
+            border-color: var(--gold-primary);
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .print-btn {
+            background: transparent;
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .print-btn:hover {
+            background: var(--gold-primary);
+            color: #0f172a;
+        }
+
+        .dua-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .dua-card:hover {
+            border-color: rgba(251, 191, 36, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .dua-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 10px;
+            gap: 10px;
+        }
+
+        .dua-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+        }
+
+        .card-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-icon-btn {
+            background: rgba(255,255,255,0.05);
+            border: none;
+            color: var(--text-main);
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .action-icon-btn:hover { background: rgba(255,255,255,0.15); }
+
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-size: 1.8rem;
+            direction: rtl;
+            text-align: right;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gold-primary);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .transliteration {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-left: 3px solid var(--gold-primary);
+            background: rgba(255,255,255,0.01);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .translation {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .tasbih-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.2);
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .tasbih-btn {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tasbih-btn:hover { background: var(--success-color); color: white; }
+        .tasbih-btn.completed {
+            background: var(--gold-primary);
+            border-color: var(--gold-primary);
+            color: #0f172a;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            transition: transform 0.3s ease, opacity 0.3s;
+            opacity: 0;
+            z-index: 1000;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        @media print {
+            body { background: white; color: black; }
+            .container { box-shadow: none; border: none; background: white; padding: 0; }
+            .countdown-panel, .categories, .top-actions, .card-controls, .tasbih-box { display: none !important; }
+            .dua-card { background: white; border: 1px solid #ccc; page-break-inside: avoid; margin-bottom: 25px; }
+            .arabic-text { color: black; }
+            .transliteration { border-left-color: black; color: #333; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Дуа и Практики <span>Зуль-хиджа</span></h1>
+        <p class="subtitle">Интерактивный духовный тренажер с аудио-чтением и встроенным счетчиком тасбиха</p>
+    </header>
+
+    <div class="countdown-panel" id="countdown">Загрузка таймера...</div>
+
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterCategory('all', this)">Все поклонения</button>
+        <button class="cat-btn" onclick="filterCategory('zikr', this)">Важнейшие зикры</button>
+        <button class="cat-btn" onclick="filterCategory('quran', this)">Из Священного Корана</button>
+        <button class="cat-btn" onclick="filterCategory('kurban', this)">Жертвоприношение</button>
+    </div>
+
+    <div class="top-actions">
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Нажмите «Копировать» для отправки в мессенджеры</span>
+        <button class="print-btn" onclick="window.print()">🖨️ Распечатать</button>
+    </div>
+
+    <!-- ДУА 1 -->
+    <div class="dua-card" data-cat="zikr">
+        <div class="dua-header">
+            <span class="dua-title">1. Главная мольба в День Арафа</span>
+            <div class="card-controls">
+                <button class="action-icon-btn" onclick="speakText(this)">🔊 Слушать</button>
+                <button class="action-icon-btn" onclick="copyCard(this)">Копировать</button>
+            </div>
+        </div>
+        <div class="arabic-text">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+        <div class="label">Транслитерация:</div>
+        <div class="transliteration">«Ля иля́ха и́лля-Лла́ху вахда́ху ля шари́ка лях, ляху́ль-му́лку ва ляху́ль-хамду ва ху́ва ‘аля́ ку́лли шай’и́н кади́р»</div>
+        <div class="label">Перевод:</div>
+        <div class="translation">«Нет божества, достойного поклонения, кроме одного лишь Аллаха, у Которого нет сотоварища. Ему принадлежит вся власть и вся хвала, и Он над всякой вещью мощен!»</div>
+        <div class="tasbih-box">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Рекомендуется повторять многократно</span>
+            <button class="tasbih-btn" onclick="incrementTasbih(this)">Нажать: <span class="count">0</span> / 33</button>
+        </div>
+    </div>
+
+    <!-- ДУА 2 -->
+    <div class="dua-card" data-cat="zikr">
+        <div class="dua-header">
+            <span class="dua-title">2. Праздничный Такбир Ташрик</span>
+            <div class="card-controls">
+                <button class="action-icon-btn" onclick="speakText(this)">🔊 Слушать</button>
+                <button class="action-icon-btn" onclick="copyCard(this)">Копировать</button>
+            </div>
+        </div>
+        <div class="arabic-text">اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ</div>
+        <div class="label">Транслитерация:</div>
+        <div class="transliteration">«Алла́ху а́кбар, Алла́ху а́кбар, Ля иля́ха и́лля-Лла́ху ва-Лла́ху а́кбар, Алла́ху а́кбар ва ли-Лля́хи-ль-хамд»</div>
+        <div class="label">Перевод:</div>
+        <div class="translation">«Аллах Велик, Аллах Велик! Нет божества, достойного поклонения, кроме Аллаха. Аллах Велик, Аллах Велик, и Аллаху принадлежит вся хвала!»</div>
+        <div class="tasbih-box">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Читается после каждого фард-намаза</span>
+            <button class="tasbih-btn" onclick="incrementTasbih(this)">Нажать: <span class="count">0</span> / 33</button>
+        </div>
+    </div>
+
+    <!-- ДУА 3 -->
+    <div class="dua-card" data-cat="quran">
+        <div class="dua-header">
+            <span class="dua-title">3. Дуа Ибрахима о принятии дел (Сура Аль-Бакара, 127)</span>
+            <div class="card-controls">
+                <button class="action-icon-btn" onclick="speakText(this)">🔊 Слушать</button>
+                <button class="action-icon-btn" onclick="copyCard(this)">Копировать</button>
+            </div>
+        </div>
+        <div class="arabic-text">رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ</div>
+        <div class="label">Транслитерация:</div>
+        <div class="transliteration">«Раббана́ такабба́ль ми́нна́, и́ннака а́нтас-Сами́‘уль-‘Али́м»</div>
+        <div class="label">Перевод:</div>
+        <div class="translation">«Господь наш! Прими от нас (наши благие деяния в эти дни). Воистину, Ты — Слышащий, Знающий!»</div>
+        <div class="tasbih-box">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Идеальная мольба при совершении любых благих дел</span>
+            <button class="tasbih-btn" onclick="incrementTasbih(this)">Нажать: <span class="count">0</span> / 7</button>
+        </div>
+    </div>
+
+    <!-- ДУА 4 -->
+    <div class="dua-card" data-cat="quran">
+        <div class="dua-header">
+            <span class="dua-title">4. Молитва Юнуса от бедствий и невзгод</span>
+            <div class="card-controls">
+                <button class="action-icon-btn" onclick="speakText(this)">🔊 Слушать</button>
+                <button class="action-icon-btn" onclick="copyCard(this)">Копировать</button>
+            </div>
+        </div>
+        <div class="arabic-text">لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ</div>
+        <div class="label">Транслитерация:</div>
+        <div class="transliteration">«Ля́ иля́ха и́лля́ а́нта субха́нака и́нни ку́нту миназ-за́лими́н»</div>
+        <div class="label">Перевод:</div>
+        <div class="translation">«Нет божества, кроме Тебя! Ты Пречист! Воистину, я был одним из беззаконников!»</div>
+        <div class="tasbih-box">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Очищает сердце и избавляет от скорби</span>
+            <button class="tasbih-btn" onclick="incrementTasbih(this)">Нажать: <span class="count">0</span> / 33</button>
+        </div>
+    </div>
+
+    <!-- ДУА 5 -->
+    <div class="dua-card" data-cat="kurban">
+        <div class="dua-header">
+            <span class="dua-title">5. Дуа при заклании Курбана</span>
+            <div class="card-controls">
+                <button class="action-icon-btn" onclick="speakText(this)">🔊 Слушать</button>
+                <button class="action-icon-btn" onclick="copyCard(this)">Копировать</button>
+            </div>
+        </div>
+        <div class="arabic-text">بِسْمِ اللهِ، وَاللهُ أَكْبَرُ. اللَّهُمَّ تَقَبَّلْ مِنِّي</div>
+        <div class="label">Транслитерация:</div>
+        <div class="transliteration">«Бисмилля́хи, ва-Лла́ху А́кбар. Аллаху́мма такабба́ль ми́нни»</div>
+        <div class="label">Перевод:</div>
+        <div class="translation">«С именем Аллаха! Аллах Велик! О Аллах, прими от меня (это праздничное жертвоприношение)».</div>
+        <div class="tasbih-box">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Читается строго в момент Курбана</span>
+            <button class="tasbih-btn" onclick="incrementTasbih(this)">Нажать: <span class="count">0</span> / 1</button>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    function updateCountdown() {
+        const kurbanDate = new Date('May 27, 2026 06:00:00').getTime();
+        const now = new Date().getTime();
+        const gap = kurbanDate - now;
+
+        const countdownElement = document.getElementById('countdown');
+
+        if (gap <= 0) {
+            countdownElement.innerText = "Поздравляем! Наступил благословенный праздник Курбан-Байрам (Ид аль-Адха)!";
+            return;
+        }
+
+        const second = 1000, minute = second * 60, hour = minute * 60, day = hour * 24;
+        const d = Math.floor(gap / day);
+        const h = Math.floor((gap % day) / hour);
+        const m = Math.floor((gap % hour) / minute);
+
+        countdownElement.innerText = `До праздника Курбан-Байрам осталось: ${d} дн. ${h} час. ${m} мин.`;
+    }
+    setInterval(updateCountdown, 60000);
+    updateCountdown();
+
+    function filterCategory(category, button) {
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        document.querySelectorAll('.dua-card').forEach(card => {
+            if (category === 'all' || card.getAttribute('data-cat') === category) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function copyCard(btn) {
+        const card = btn.closest('.dua-card');
+        const title = card.querySelector('.dua-title').innerText;
+        const arabic = card.querySelector('.arabic-text').innerText;
+        const translit = card.querySelector('.transliteration').innerText;
+        const translation = card.querySelector('.translation').innerText;
+
+        const resText = `${title}\n\nОригинал:\n${arabic}\n\nТранслитерация:\n${translit}\n\nПеревод:\n${translation}`;
+
+        navigator.clipboard.writeText(resText).then(() => {
+            showToast("Текст скопирован в буфер обмена!");
+        }).catch(() => {
+            showToast("Не удалось скопировать текст.");
+        });
+    }
+
+    function incrementTasbih(btn) {
+        const countSpan = btn.querySelector('.count');
+        let count = parseInt(countSpan.innerText);
+        const max = parseInt(btn.innerText.split('/')[1]);
+
+        if (count < max) {
+            count++;
+            countSpan.innerText = count;
+            
+            if (count === max) {
+                btn.classList.add('completed');
+                showToast("Зикр успешно выполнен!");
+            }
+        }
+    }
+
+    function speakText(btn) {
+        const card = btn.closest('.dua-card');
+        const translit = card.querySelector('.transliteration').innerText;
+        const translation = card.querySelector('.translation').innerText;
+        
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+
+            const speechText = `Транслитерация: ${translit}. Перевод: ${translation}`;
+            const utterance = new SpeechSynthesisUtterance(speechText);
+            utterance.lang = 'ru-RU';
+            utterance.rate = 0.95;
+
+            window.speechSynthesis.speak(utterance);
+        } else {
+            showToast("Голосовое чтение не поддерживается вашим браузером.");
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('mainToast');
+        toast.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+</script>
+</body>
+</html>
+</div>
